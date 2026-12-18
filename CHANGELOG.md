@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0 (unreleased)
+## 0.1.0 (2026-12-18)
 
 - Baseline (known failing rows) for dbt data tests, configured with `meta.baseline`.
 - Dispatch override of `get_test_sql`: baselined tests count only new rows.
