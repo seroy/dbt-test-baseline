@@ -1,0 +1,10 @@
+# Keep development-only files out of `git archive` tarballs (used by dbt Hub).
+integration_tests/ export-ignore
+cli/ export-ignore
+docker-compose.yml export-ignore
+pyproject.toml export-ignore
+uv.lock export-ignore
+justfile export-ignore
+.github/ export-ignore
+.gitignore export-ignore
+.gitattributes export-ignore

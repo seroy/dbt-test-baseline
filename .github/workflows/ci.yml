@@ -1,0 +1,86 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  V2_VERSION: "2.0.20"
+
+jobs:
+  v1:
+    name: dbt-core ${{ matrix.dbt }} / ${{ matrix.target }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        dbt: ["1.10", "1.11", "1.12"]
+        target: [postgres, duckdb]
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: dbt
+          POSTGRES_PASSWORD: dbt
+          POSTGRES_DB: dbt_test_baseline
+        ports: ["55432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U dbt" --health-interval 2s --health-timeout 5s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: install dbt-core ${{ matrix.dbt }}
+        run: |
+          uv venv .venv
+          uv pip install "dbt-core~=${{ matrix.dbt }}.0" dbt-postgres dbt-duckdb pytest psycopg2-binary duckdb
+      - run: .venv/bin/pytest -v
+        env:
+          DBT_TARGET: ${{ matrix.target }}
+
+  v2:
+    name: dbt v2 / duckdb
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: install dbt v2
+        run: |
+          uv venv .venv
+          uv pip install pytest duckdb psycopg2-binary
+          uv venv .venv-v2
+          uv pip install --python .venv-v2 "dbt==${V2_VERSION}"
+      - run: .venv/bin/pytest -v
+        env:
+          DBT_TARGET: duckdb
+          DBT_BIN: ${{ github.workspace }}/.venv-v2/bin/dbt
+
+  cli:
+    name: cli / python ${{ matrix.python }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv run --no-project --python ${{ matrix.python }} --with pytest pytest -v cli/tests
+      - run: uv build ./cli --out-dir dist
+
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: development files are excluded from the package archive
+        run: |
+          if git archive HEAD | tar -t | grep -Eq '^(integration_tests/|cli/|pyproject.toml|justfile|docker-compose.yml|\.github/)'; then
+            echo "development files leak into the package archive"; exit 1
+          fi

@@ -1,0 +1,26 @@
+# Development-only environment for running the integration test-suite.
+# The dbt package itself is distributed through dbt Hub / git, not PyPI.
+[project]
+name = "dbt-test-baseline-dev"
+version = "0.0.0"
+requires-python = ">=3.10"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "dbt-core>=1.12,<1.13",
+    "dbt-postgres>=1.10",
+    "pytest>=8",
+    "dbt-duckdb>=1.9",
+    "psycopg2-binary>=2.9",
+    "duckdb>=1.1",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["cli/tests", "integration_tests/scenarios"]
+markers = [
+    "engine(name): run the scenario only on the given dbt engine (core or fusion)",
+]

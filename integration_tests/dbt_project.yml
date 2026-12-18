@@ -1,0 +1,17 @@
+name: dbt_test_baseline_integration_tests
+version: "1.0.0"
+config-version: 2
+profile: integration_tests
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+
+dispatch:
+  - macro_namespace: dbt
+    search_order: ["dbt_test_baseline_integration_tests", "dbt_test_baseline", "dbt"]
+
+on-run-end:
+  - "{{ dbt_test_baseline.on_run_end(results) }}"
+

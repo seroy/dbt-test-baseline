@@ -1,0 +1,19 @@
+models:
+  - name: orders
+    columns:
+      - name: id
+        data_tests:
+          - not_null    # not baselined: must behave exactly like stock dbt
+      - name: amount
+        data_tests:
+          - not_null:
+              config:
+                meta: {baseline: [id]}           # not_null with store_failures outputs whole model rows
+                store_failures: true
+      - name: status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["ok"]
+              config:
+                store_failures: true             # not baselined, fails: must stay untouched

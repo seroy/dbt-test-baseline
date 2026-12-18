@@ -1,0 +1,13 @@
+name: dbt_test_baseline
+version: "0.1.0"
+config-version: 2
+require-dbt-version: [">=1.8.0", "<3.0.0"]
+
+# Only macros ship with this package. Everything else (integration_tests/, scenarios)
+# is development-only and must never be parsed by a consuming project.
+macro-paths: ["macros"]
+model-paths: []
+seed-paths: []
+test-paths: []
+analysis-paths: []
+snapshot-paths: []

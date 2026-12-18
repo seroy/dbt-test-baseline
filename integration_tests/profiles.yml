@@ -1,0 +1,17 @@
+integration_tests:
+  target: postgres
+  outputs:
+    postgres:
+      type: postgres
+      host: "{{ env_var('POSTGRES_HOST', 'localhost') }}"
+      port: "{{ env_var('POSTGRES_PORT', '55432') | as_number }}"
+      user: dbt
+      password: dbt
+      dbname: dbt_test_baseline
+      schema: "{{ env_var('DBT_SCHEMA', 'it') }}"
+      threads: 4
+    duckdb:
+      type: duckdb
+      path: "{{ env_var('DUCKDB_PATH', 'target/it.duckdb') }}"
+      schema: "{{ env_var('DBT_SCHEMA', 'it') }}"
+      threads: 1

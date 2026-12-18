@@ -1,0 +1,22 @@
+[project]
+name = "dbt-test-baseline"
+version = "0.1.0"
+description = "Command line wrapper for the dbt_test_baseline dbt package operations"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/seroy/dbt-test-baseline"
+Issues = "https://github.com/seroy/dbt-test-baseline/issues"
+
+[project.scripts]
+dbt-test-baseline = "dbt_test_baseline_cli:main"
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = ["dbt_test_baseline_cli"]
