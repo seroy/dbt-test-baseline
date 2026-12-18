@@ -263,4 +263,4 @@ Only `macros/` ships with the dbt package. `cli/` is the command line wrapper, a
 Releases:
 
 - **dbt package**: push a plain `X.Y.Z` tag (matching `version` in `dbt_project.yml`); dbt Hub picks it up.
-- **CLI**: bump `version` in `cli/pyproject.toml` and push a `cli-vX.Y.Z` tag. The `release-cli` workflow runs CI, builds and publishes to PyPI with trusted publishing. Running the workflow manually publishes to TestPyPI.
+- **CLI**: bump `version` in `cli/pyproject.toml` and push a `cli-vX.Y.Z` tag. The `release-cli` workflow runs CI, builds and publishes to PyPI with trusted publishing.
