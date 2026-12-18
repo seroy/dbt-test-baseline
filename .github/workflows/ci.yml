@@ -38,7 +38,7 @@ jobs:
       - uses: astral-sh/setup-uv@v6
       - name: install dbt-core ${{ matrix.dbt }}
         run: |
-          uv venv .venv
+          uv venv --python 3.12 .venv
           uv pip install "dbt-core~=${{ matrix.dbt }}.0" dbt-postgres dbt-duckdb pytest psycopg2-binary duckdb
       - run: .venv/bin/pytest -v
         env:
@@ -53,9 +53,9 @@ jobs:
       - uses: astral-sh/setup-uv@v6
       - name: install dbt v2
         run: |
-          uv venv .venv
+          uv venv --python 3.12 .venv
           uv pip install pytest duckdb psycopg2-binary
-          uv venv .venv-v2
+          uv venv --python 3.12 .venv-v2
           uv pip install --python .venv-v2 "dbt==${V2_VERSION}"
       - run: .venv/bin/pytest -v
         env:

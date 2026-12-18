@@ -33,7 +33,7 @@ It is built on public dbt extension points only: macro dispatch, `meta`, an `on-
 ```yaml
 # packages.yml
 packages:
-  - git: "https://github.com/<owner>/dbt_test_baseline.git"
+  - git: "https://github.com/seroy/dbt-test-baseline.git"
     revision: 0.1.0
 ```
 
